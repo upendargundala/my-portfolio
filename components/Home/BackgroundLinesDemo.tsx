@@ -43,7 +43,7 @@ export function BackgroundLinesDemo() {
           <span
             className={`text-gradient text-3xl capitalize ${sora_font.className} md:text-[80px]  lg:hidden`}
           >
-            venkatesh madari
+          Upendar Gundala
           </span>
 
           <br />
@@ -52,7 +52,7 @@ export function BackgroundLinesDemo() {
           <span
             className={` text-3xl text-shade capitalize ${mon.className} lg:text-[130px] hidden lg:block`}
           >
-            Venkatesh Madari
+            Upendar Gundala
           </span>
         </h2>
         <div className="flex items-center justify-center">

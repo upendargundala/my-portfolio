@@ -2,21 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Sora:wght@100..800&display=swap');
-
 body {
-
-  font-family: "Monsieur La Doulaise", cursive;
+  font-family: var(--font-monsieur), cursive;
   font-weight: 400;
   font-style: normal;
-  
 }
 
 .text {
-  font-family: "Monsieur La Doulaise", cursive;
+  font-family: var(--font-monsieur), cursive;
   font-weight: 400;
   font-style: normal;
-  
 }
 
 @layer base {
@@ -94,12 +89,10 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(to right, #FF3600, #D90D3D,#FF3600);
+  background: linear-gradient(to right, #FF3600, #D90D3D, #FF3600);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
-
 
 @layer utilities {
   .text-balance {
