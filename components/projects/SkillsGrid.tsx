@@ -19,7 +19,6 @@ import vercel from "@/app/favicon.ico";
 import git from "@/public/git-icon.svg";
 import bootstrap from "@/public/bootstrap-5-logo-icon.svg";
 
-
 const skills = [
   { name: "Next.js", icon: next },
   { name: "TypeScript", icon: typescript },
@@ -60,53 +59,42 @@ const SkillsGrid = () => {
         }}
       >
         {skills.map((skill, index) => (
-          <>
+          <motion.div
+            key={index}
+            variants={cardVariants}
+            transition={{
+              type: "spring",
+              stiffness: 100,
+              damping: 15,
+            }}
+            className="h-[120px] w-[150px] p-2 flex flex-col gap-2 items-center justify-center rounded-lg border dark:bg-gray-800 bg-slate-100"
+          >
             <motion.div
-              key={index}
-              variants={cardVariants}
-              transition={{
-                type: "spring",
-                stiffness: 100,
-                damping: 15,
-              }}
-              className="h-[120px] w-[150px] p-2 flex flex-col gap-2 items-center justify-center rounded-lg border dark:bg-gray-800 bg-slate-100"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Image
-                  src={skill.icon}
-                  height={40}
-                  width={40}
-                  alt={skill.name}
-                  className="object-contain"
-                />
-              </motion.div>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                className={`text-center mb-2 dark:text-white text-black ${sora_font.className}`}
-              >
-                {skill.name}
-              </motion.p>
+              <Image
+                src={skill.icon}
+                height={40}
+                width={40}
+                alt={skill.name}
+                className="object-contain"
+              />
             </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="text-center mb-2 dark:text-white text-black hidden sm:block"
+              className={`text-center mb-2 dark:text-white text-black ${sora_font.className}`}
             >
-              {}
+              {skill.name}
             </motion.p>
-          </>
+          </motion.div>
         ))}
       </motion.div>
       <div className="flex items-center justify-center gap-4 flex-col">
-
- 
+        {/* Your content here */}
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import { GoHome, GoHomeFill } from "react-icons/go";
 import { RiUserStarLine, RiUserStarFill } from "react-icons/ri";
 import { FaRegStar, FaStar } from "react-icons/fa";
 import { RiContactsLine, RiContactsFill } from "react-icons/ri";
+import { useState, useEffect } from "react";
 
 // Define nav items with active/inactive icons
 const navItems = [
@@ -21,10 +22,16 @@ const navItems = [
 export function Sidebar() {
   const pathname = usePathname();
   const { setTheme, theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  // Ensure theme is only rendered on client side
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
-    <div className=" flex items-center justify-center">
-      <nav className="fixed bottom-0 left-0 w-full z-40 pl-1 dark:bg-gray-900 bg-white md:ml-3 flex justify-center items-center md:w-16 md:top-1/2 md:-translate-y-1/2 md:flex-col md:border border-t  rounded-none md:rounded-full">
+    <div className="flex items-center justify-center">
+      <nav className="fixed bottom-0 left-0 w-full z-40 pl-1 dark:bg-gray-900 bg-white md:ml-3 flex justify-center items-center md:w-16 md:top-1/2 md:-translate-y-1/2 md:flex-col md:border border-t rounded-none md:rounded-full">
         <div className="flex w-full items-center justify-evenly md:flex-col md:items-center">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
@@ -53,10 +60,15 @@ export function Sidebar() {
             className="h-16 justify-center rounded-none pr-5 hover:bg-transparent text-black dark:text-white lg:justify-start"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
-            {theme === "dark" ? (
-              <MdOutlineLightMode className="h-5 w-5" />
+            {mounted ? (
+              theme === "dark" ? (
+                <MdOutlineLightMode className="h-5 w-5" />
+              ) : (
+                <MdDarkMode className="h-5 w-5" />
+              )
             ) : (
-              <MdDarkMode className="h-5 w-5" />
+              // Placeholder while mounting to prevent hydration mismatch
+              <div className="h-5 w-5" />
             )}
           </Button>
         </div>

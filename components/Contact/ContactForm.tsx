@@ -85,7 +85,7 @@ export default function ContactForm() {
               I'm always looking to make new connections,
             </h1>
             <p className=" max-w-md text-sm md:text-lg">
-              so drop me an email or shoot me a DM on " X ". Who knows where the
+              so drop me an email or shoot me a DM . Who knows where the
               conversation could lead?
             </p>
             <p className=" max-w-md text-sm md:text-lg">
@@ -95,7 +95,7 @@ export default function ContactForm() {
 
           <div className="grid grid-cols-3 place-items-center md:place-items-start ">
             <div className="space-y-4">
-              <Link href={"https://github.com/venkateshmadari"} target="_blank">
+              <Link href={"https://github.com/upendargundala"} target="_blank">
                 <h3 className="text-primary text-xl capitalize flex items-center gap-2">
                   <IoLogoGithub className="text-shade" />
                   Github
@@ -105,7 +105,7 @@ export default function ContactForm() {
 
             <div className="space-y-4">
               <Link
-                href={"https://www.linkedin.com/in/venkateshmadari"}
+                href={"https://www.linkedin.com/in/upendargundala"}
                 target="_blank"
               >
                 <h3 className="text-primary text-xl capitalize flex items-center gap-2">
@@ -114,22 +114,10 @@ export default function ContactForm() {
                 </h3>
               </Link>
             </div>
-            <div className="space-y-4">
-              <Link href={"https://x.com/MadariVenk4216"} target="_blank">
-                <h3 className="text-primary text-xl capitalize flex items-center gap-2">
-                  <FaXTwitter className="text-shade" />X
-                </h3>
-              </Link>
-            </div>
+            
           </div>
 
-          <div>
-            <Link href={"https://venkateshmadari.netlify.app/"} target="_blank">
-              <p className="text-xs underline capitalize flex items-center gap-1">
-                visit my old portfolio <MdArrowOutward className="text-shade" />
-              </p>
-            </Link>
-          </div>
+          
         </div>
 
         {/* Right Section - Contact Form */}

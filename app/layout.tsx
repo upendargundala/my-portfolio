@@ -8,7 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Venkatesh Madari",
+  title: "upendar gundala",
   description: "A Web Developer",
 };
 
@@ -22,17 +22,13 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/me.jpg" type="image/jpeg" />
       </head>
-      <body className={inter.className}>
+      <body className={inter.className} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          {/* <div className="flex flex-col md:flex-row">
-            <Sidebar />
-            <main className="flex-1 p-4 md:ml-20">{children}</main>
-          </div> */}
           <Analytics />
           <Toaster
             position="top-center"

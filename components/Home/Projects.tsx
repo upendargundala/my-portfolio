@@ -8,8 +8,11 @@ import { Heading } from "./Heading";
 import react from "@/public/react-js-icon.svg";
 import css from "@/public/css-icon.svg";
 import html from "@/public/html-icon.svg";
+import nextjs from "@/public/nextjs-icon.svg";
+import tailwind from "@/public/tailwind-css-icon.svg";
 import { MdArrowOutward } from "react-icons/md";
 import SocialLinks from "./SocialLinks";
+
 // Define types for project data
 interface Tech {
   id: number;
@@ -34,92 +37,43 @@ const sora_font = Sora({
 const projectData: Project[] = [
   {
     id: 1,
-    bgColor: "bg-[#5ECBA1]",
-    title: "Book Manager API",
-    subTitle: "Book management API project",
+    bgColor: "bg-gradient-to-br from-emerald-400 to-emerald-300",
+    title: "InvoHydra",
+    subTitle: "GST Billing Software (500+ businesses, 10,000+ invoices)",
     tech: [
-      {
-        id: 1,
-        name: "JavaScript",
-        image: js,
-      },
-      {
-        id: 2,
-        name: "Express.js",
-        image:
-          "https://adware-technologies.s3.amazonaws.com/uploads/technology/thumbnail/20/express-js.png",
-      },
+      { id: 1, name: "React.js", image: react },
+      { id: 2, name: "Next.js", image: nextjs },
+      { id: 3, name: "Tailwind", image: tailwind },
+      { id: 4, name: "REST API", image: js },
     ],
-    link: "https://github.com/venkateshmadari/API-project1",
+    link: "https://invohydra.com/",
   },
   {
     id: 2,
-    bgColor: "bg-[#CA9BF9] ",
-    title: "React js Calculator",
-    subTitle: "Calculator created using react",
+    bgColor: "bg-gradient-to-br from-purple-400 to-purple-300",
+    title: "We Care Hospitals",
+    subTitle: "Healthcare Platform with appointment booking",
     tech: [
-      {
-        id: 1,
-        name: "React js",
-        image: react,
-      },
-      {
-        id: 2,
-        name: "CSS",
-        image:
-          "https://i.pinimg.com/564x/08/a3/2f/08a32fc73758025add069aefdde61b80.jpg",
-      },
+      { id: 1, name: "React.js", image: react },
+      { id: 2, name: "Next.js", image: nextjs },
+      { id: 3, name: "REST API", image: js },
+      { id: 4, name: "Tailwind", image: tailwind },
     ],
-    link: "https://github.com/venkateshmadari/Calculator",
+    link: "https://hospital-management-website-nine.vercel.app/",
   },
   {
     id: 3,
-    bgColor: "bg-[#38bdf8]",
+    bgColor: "bg-gradient-to-br from-sky-400 to-sky-300",
     title: "Community Website",
-    subTitle: "Demo of community website",
+    subTitle: "Demo community platform",
     tech: [
-      {
-        id: 1,
-        name: "JavaScript",
-        image: js,
-      },
-      {
-        id: 2,
-        name: "CSS",
-        image: css,
-      },
-      {
-        id: 3,
-        name: "HTML",
-        image: html,
-      },
+      { id: 1, name: "JavaScript", image: js },
+      { id: 2, name: "CSS", image: css },
+      { id: 3, name: "HTML", image: html },
     ],
-    link: "https://github.com/venkateshmadari/ETA",
+    link: "https://github.com/upendargundala/ETA",
   },
-  {
-    id: 4,
-    bgColor: "bg-[#F7FD91]",
-    title: "Hotstar Website Clone",
-    subTitle: "Clone of  streaming site Hotstar",
-    tech: [
-      {
-        id: 1,
-        name: "JavaScript",
-        image: js,
-      },
-      {
-        id: 2,
-        name: "CSS",
-        image: css,
-      },
-      {
-        id: 3,
-        name: "HTML",
-        image: html,
-      },
-    ],
-    link: "https://github.com/venkateshmadari/hotstarlandingpage",
-  },
+  
 ];
 
 const Projects: React.FC = () => {
@@ -128,49 +82,56 @@ const Projects: React.FC = () => {
       <div className="flex items-center justify-center">
         <Heading heading={"My projects"} />
       </div>
-      <div className={` flex items-center justify-between w-full px-[9%] pb-2`}>
-        <p className={`capitalize md:text-2xl text-lg ${sora_font.className}`} >Explore</p>
-        <Link href={'/https://github.com/venkateshmadari'}>
-          <p className={`capitalize md:text-2xl text-lg  flex items-center gap-1 ${sora_font.className}`}>
+      
+      <div className="flex items-center justify-between w-full px-[9%] pb-2">
+        <p className={`capitalize md:text-2xl text-lg ${sora_font.className}`}>
+          Explore
+        </p>
+        <Link href="https://github.com/upendargundala" target="_blank">
+          <p className={`capitalize md:text-2xl text-lg flex items-center gap-1 ${sora_font.className}`}>
             <MdArrowOutward className="text-shade" />
             View all
           </p>
         </Link>
       </div>
-      <div
-        className={`${sora_font.className} grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 place-items-center gap-6 px-[8%] pb-10`}
-      >
+      
+      <div className={`${sora_font.className} grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 place-items-center gap-6 px-[8%] pb-10`}>
         {projectData.map((project) => (
           <div
             key={project.id}
-            className={`p-8 aspect-square rounded-3xl ${project.bgColor}`}
+            className={`p-8 aspect-square rounded-3xl ${project.bgColor} hover:scale-[1.02] transition-transform duration-300 w-full`}
           >
-            <div className="flex flex-col gap-4">
-              <p className="uppercase text-sm text-gray-700 font-semibold">
-                Project {project.id}
-              </p>
-              <h2 className="text-3xl font-semibold text-black">
-                {project.title}
-              </h2>
-              <p className="capitalize text-sm text-black">
-                {project.subTitle}
-              </p>
-            </div>
-            <div className="h-[2px] my-6 bg-black/10 w-full"></div>
-            <div className="flex items-center justify-between">
-              <div className="flex flex-col gap-2">
-                <p className="uppercase text-xs font-semibold text-gray-800">
-                  Tech stack
+            <div className="flex flex-col gap-4 h-full justify-between">
+              <div>
+                <p className="uppercase text-sm text-black/60 font-semibold">
+                  Project {String(project.id).padStart(2, '0')}
                 </p>
-                <div className="flex flex-row items-center justify-center w-full">
-                  <AnimatedTooltip items={project.tech} />
+                <h2 className="text-2xl font-bold text-black mt-2">
+                  {project.title}
+                </h2>
+                <p className="capitalize text-sm text-black/70 mt-1">
+                  {project.subTitle}
+                </p>
+              </div>
+              
+              <div>
+                <div className="h-[2px] my-4 bg-black/10 w-full"></div>
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-2">
+                    <p className="uppercase text-xs font-semibold text-black/60">
+                      Tech stack
+                    </p>
+                    <div className="flex flex-row items-center">
+                      <AnimatedTooltip items={project.tech} />
+                    </div>
+                  </div>
+                  <Link href={project.link} target="_blank">
+                    <div className="p-3 bg-black rounded-lg hover:bg-black/80 transition-colors">
+                      <FaArrowRight className="text-white" />
+                    </div>
+                  </Link>
                 </div>
               </div>
-              <Link href={project.link} target="_blank">
-                <div className="p-3 bg-black rounded-lg">
-                  <FaArrowRight className="text-white" />
-                </div>
-              </Link>
             </div>
           </div>
         ))}

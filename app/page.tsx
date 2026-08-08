@@ -48,7 +48,6 @@ export default function Home() {
                 <Heading heading={" My Journey"} />
               </div>
               <TimelineDemo />
-              <Stats />
               <Divider />
               <Projects />
               <Footer />

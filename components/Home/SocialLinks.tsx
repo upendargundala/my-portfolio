@@ -14,21 +14,16 @@ interface socialMediatypes {
     {
       id: 1,
       icon: star,
-      url: "https://github.com/venkateshmadari",
+      url: "https://github.com/upendargundala",
       name: "github",
     },
     {
       id: 2,
       icon: bluestar,
-      url: "https://www.linkedin.com/in/venkateshmadari",
+      url: "https://www.linkedin.com/in/upendargundala",
       name: "linkedin",
     },
-    {
-      id: 3,
-      icon: star,
-      url: "https://x.com/MadariVenk4216",
-      name: "twitter",
-    },
+    
   ];
 const SocialLinks = () => {
   return (
